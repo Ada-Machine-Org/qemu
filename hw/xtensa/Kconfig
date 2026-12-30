@@ -20,6 +20,11 @@ config XTENSA_XTFPGA
     select PFLASH_CFI01
     select SERIAL_MM
 
+config XTENSA_ESP8266
+    bool
+    default y
+    depends on XTENSA
+
 config XTENSA_ESP32
     bool
     default y

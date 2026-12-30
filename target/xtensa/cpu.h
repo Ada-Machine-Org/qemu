@@ -478,6 +478,14 @@ typedef struct XtensaConfig {
 
     uint32_t clock_freq_khz;
 
+    /*
+     * Memory from here on, on the instruction bus, that takes loads and stores
+     * of 32 bits only. Others raise LoadStoreErrorCause. No such memory if the
+     * size is 0.
+     */
+    uint32_t word_only_base;
+    uint32_t word_only_size;
+
     xtensa_tlb itlb;
     xtensa_tlb dtlb;
 

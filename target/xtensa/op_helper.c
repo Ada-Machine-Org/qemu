@@ -162,6 +162,14 @@ void HELPER(check_atomctl)(CPUXtensaState *env, uint32_t pc, uint32_t vaddr)
     }
 }
 
+/* A load or store of less than 32 bits, or part of one */
+void HELPER(check_word_only)(CPUXtensaState *env, uint32_t pc, uint32_t vaddr)
+{
+    if (vaddr - env->config->word_only_base < env->config->word_only_size) {
+        HELPER(exception_cause_vaddr)(env, pc, LOAD_STORE_ERROR_CAUSE, vaddr);
+    }
+}
+
 void HELPER(check_exclusive)(CPUXtensaState *env, uint32_t pc, uint32_t vaddr,
                              uint32_t is_write)
 {

@@ -1,0 +1,9 @@
+# See docs/devel/tracing.rst for syntax documentation.
+
+# esp8266.c
+esp8266_read(uint32_t addr, uint32_t value) "0x%08x: 0x%08x"
+esp8266_write(uint32_t addr, uint32_t value) "0x%08x = 0x%08x"
+esp8266_cpu_clock(unsigned hz) "%u Hz"
+esp8266_cache(bool on, bool bus, bool flushed, uint64_t offset) "on %d, SPI bus %d, flushed %d, flash offset 0x%"PRIx64
+esp8266_gpio(uint32_t out, uint32_t driven) "out 0x%04x of 0x%04x"
+esp8266_watchdog(const char *what) "%s"

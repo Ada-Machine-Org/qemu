@@ -3607,6 +3607,7 @@ if have_system
     'hw/vfio',
     'hw/virtio',
     'hw/watchdog',
+    'hw/xtensa',
     'hw/xen',
     'hw/gpio',
     'migration',
