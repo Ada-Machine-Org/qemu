@@ -1631,6 +1631,19 @@ static void translate_l32ex(DisasContext *dc, const OpcodeArg arg[],
     tcg_gen_mov_i32(cpu_exclusive_val, arg[0].out);
 }
 
+#ifdef CONFIG_USER_ONLY
+static void gen_check_word_only(DisasContext *dc, TCGv_i32 addr, MemOp mop)
+{
+}
+#else
+static void gen_check_word_only(DisasContext *dc, TCGv_i32 addr, MemOp mop)
+{
+    if (dc->config->word_only_size && (mop & MO_SIZE) < MO_32) {
+        gen_helper_check_word_only(tcg_env, tcg_constant_i32(dc->pc), addr);
+    }
+}
+#endif
+
 static void translate_ldst(DisasContext *dc, const OpcodeArg arg[],
                            const uint32_t par[])
 {
@@ -1639,6 +1652,7 @@ static void translate_ldst(DisasContext *dc, const OpcodeArg arg[],
 
     tcg_gen_addi_i32(addr, arg[1].in, arg[2].imm);
     mop = gen_load_store_alignment(dc, par[0], addr);
+    gen_check_word_only(dc, addr, mop);
 
     if (par[2]) {
         if (par[1]) {

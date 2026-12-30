@@ -45,6 +45,9 @@ static XtensaConfig lx106 __attribute__((unused)) = {
     },
     .isa_internal = &xtensa_modules,
     .clock_freq_khz = 40000,
+    /* ROM, instruction memory and flash of the ESP8266 */
+    .word_only_base = 0x40000000,
+    .word_only_size = 0x00400000,
     DEFAULT_SECTIONS
 };
 
